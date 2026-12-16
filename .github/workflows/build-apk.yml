@@ -37,6 +37,9 @@ jobs:
           SETTINGS=$(find extracted -name settings.gradle -print -quit)
           PROJECT_DIR=$(dirname "$SETTINGS")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+                - name: Fix Java Kotlin version
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$PROJECT_DIR/app/build.gradle"
 
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
